@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu portfolio</title>
+  <link rel="shortcut icon" href="./assets/icons/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="bg-grid"></div>
+
+  <nav>
+    <div class="wrap">
+      <a href="#top" class="nav-brand">
+        Raislan<span class="dot">.</span>net - Portfólio
+      </a>
+      <div class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#stack">Skills</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#formacao">Formação</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </div>
+  </nav>
+
+  <div id="top"></div>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <!-- SLOT DE FOTO:-->
+        <div class="photo-slot">
+          <img src="./assets/images/me_image.jpg" alt="Foto de Raislan" class="photo-img">
+        </div>
+
+        <div>
+          <span class="status-pill"><span class="led"></span>STATUS: ATIVO</span>
+        </div>
+      </div>
+
+      <h1>
+        Raislan Ítalo
+        <span class="mono" style="font-weight: 400; font-size: 0.6em; color: var(--muted)"></span>de Sousa da Silva
+      </h1>
+      <p class="hero-role mono">
+        Em busca de oportunidade para estagiar
+      </p>
+      <p class="hero-loc">Caxias — MA, Brasil</p>
+      <br />
+      <p class="hero-desc">
+        Estudante de Ciência da Computação no IFMA, com conhecimentos em
+        <strong style="color: var(--text)">redes de computadores</strong> adquiridos
+        durante a graduação e em atividades práticas, incluindo análise de tráfego
+        com Wireshark. Também participei de projetos envolvendo
+        <strong style="color: var(--text)">Inteligência Artificial</strong>, robótica e
+        <strong style="color: var(--text)">modelagem 3D para manufatura aditiva</strong>.
+        Busco uma oportunidade de estágio para aprender com profissionais da área,
+        aprofundar meus conhecimentos em redes e contribuir com soluções,
+        novas ideias e iniciativas que promovam <strong style="color: var(--text)">inovação</strong>.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projetos">Ver projetos</a>
+        <a class="btn btn-ghost" href="#contato">Falar comigo</a>
+        <a class="btn btn-ghost" href="mailto:raislanitalo62@gmail.com">Enviar e-mail</a>
+      </div>
+
+      <!-- Elemento de assinatura: topologia animada representando a stack de rede -->
+      <div class="topo-box">
+        <svg viewBox="0 0 760 130" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <path id="path1" d="M 70 65 L 250 65" />
+            <path id="path2" d="M 250 65 L 430 65" />
+            <path id="path3" d="M 430 65 L 610 65" />
+          </defs>
+          <line x1="70" y1="65" x2="250" y2="65" stroke="#22304A" stroke-width="2" />
+          <line x1="250" y1="65" x2="430" y2="65" stroke="#22304A" stroke-width="2" />
+          <line x1="430" y1="65" x2="610" y2="65" stroke="#22304A" stroke-width="2" />
+
+          <!-- pacotes animados -->
+          <circle r="4" fill="#3DDC84" class="packet" style="
+                offset-path: path(&quot;M 70 65 L 250 65&quot;);
+                animation-duration: 2.2s;
+              " />
+          <circle r="4" fill="#4FA3F7" class="packet" style="
+                offset-path: path(&quot;M 250 65 L 430 65&quot;);
+                animation-duration: 2.4s;
+                animation-delay: 0.4s;
+              " />
+          <circle r="4" fill="#FFB74D" class="packet" style="
+                offset-path: path(&quot;M 430 65 L 610 65&quot;);
+                animation-duration: 2s;
+                animation-delay: 0.8s;
+              " />
+
+          <!-- Notebook / cliente -->
+          <rect x="45" y="45" width="50" height="34" rx="4" fill="#101828" stroke="#3DDC84" stroke-width="1.6" />
+          <rect x="53" y="53" width="34" height="18" rx="1.5" fill="#0A0F1C" />
+          <text x="70" y="98" text-anchor="middle" class="topo-node-label">
+            CLIENTE
+          </text>
+
+          <!-- Switch -->
+          <rect x="220" y="48" width="60" height="28" rx="4" fill="#101828" stroke="#4FA3F7" stroke-width="1.6" />
+          <circle cx="232" cy="62" r="2.4" fill="#3DDC84" />
+          <circle cx="244" cy="62" r="2.4" fill="#3DDC84" />
+          <circle cx="256" cy="62" r="2.4" fill="#FFB74D" />
+          <circle cx="268" cy="62" r="2.4" fill="#3DDC84" />
+          <text x="250" y="98" text-anchor="middle" class="topo-node-label">
+            SWITCH
+          </text>
+
+          <!-- Roteador -->
+          <rect x="400" y="45" width="60" height="34" rx="6" fill="#101828" stroke="#FFB74D" stroke-width="1.6" />
+          <path d="M410 55 q5 -8 10 0" stroke="#7E90AC" stroke-width="1.4" fill="none" />
+          <path d="M420 55 q5 -8 10 0" stroke="#7E90AC" stroke-width="1.4" fill="none" />
+          <text x="430" y="98" text-anchor="middle" class="topo-node-label">
+            ROTEADOR
+          </text>
+
+          <!-- Internet / cloud -->
+          <g stroke="#3DDC84" stroke-width="1.6" fill="#101828">
+            <ellipse cx="610" cy="62" rx="34" ry="18" />
+          </g>
+          <text x="610" y="98" text-anchor="middle" class="topo-node-label">
+            INTERNET
+          </text>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <section id="destaque" class="feature-banner">
+    <div class="wrap">
+      <div class="feature-card">
+        <div class="feature-media">
+          <img class="feature-img" src="./assets/images/team_image.jpg" alt="Raislan na Coreia do Sul">
+          <span class="feature-flag">🇰🇷 Coreia do Sul</span>
+        </div>
+
+        <div class="feature-content">
+          <p class="section-label">// destaque internacional</p>
+          <h2>FIRA ROBOWORLD CUP & SUMMIT 2025</h2>
+          <p class="about-text">
+            Em agosto de 2025, representamos o IFMA na competição de robótica FIRA, realizada na Coreia do Sul,
+            onde particiamos do desafio de carros autônomos e conquistamos o terceiro lugar.
+            Foi minha primeira experiência internacional na área de tecnologia.
+          </p>
+          <div class="specs">
+            <div><span class="k">Evento</span><span class="v">FIRA Roboworld Cup</span></div>
+            <div><span class="k">Local</span><span class="v">Daegu, Coreia do Sul</span></div>
+            <div><span class="k">Data</span><span class="v">11 a 15 de agosto de 2025</span></div>
+            <div><span class="k">Papel</span><span class="v">Mecânica, modelagem e fabricação 3D</span></div>
+            <div><span class="k">Resultado</span><span class="v">3º lugar — Carros Autônomos</span></div>
+          </div>
+          <div class="proj-tags" style="margin-top:14px;">
+            <span class="tag">Intercâmbio</span>
+            <span class="tag">Robótica</span>
+            <span class="tag">Veículo Autônomo</span>
+            <span class="tag">Experiência Internacional</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap">
+      <p class="section-label">// sobre</p>
+      <h2>Perfil</h2>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-card-top">
+            <div class="about-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="15" width="4" height="5" rx="1" />
+                <rect x="10" y="9" width="4" height="11" rx="1" />
+                <rect x="17" y="4" width="4" height="16" rx="1" />
+              </svg>
+            </div>
+            <span class="status-dot"></span>
+          </div>
+          <h3>Formação &amp; Redes</h3>
+          <p>
+            Sou estudante de <strong>Ciência da Computação no IFMA</strong> e tenho grande interesse
+            pela área de <strong>redes de computadores</strong>. Durante a graduação, tive contato com
+            conceitos e atividades práticas de redes, incluindo <strong>análise de tráfego com
+              Wireshark</strong>. Busco minha primeira oportunidade profissional na área para transformar
+            esse conhecimento acadêmico em experiência prática e aprender com uma equipe experiente.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <div class="about-card-top">
+            <div class="about-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="8" y="8" width="8" height="8" rx="1" />
+                <path d="M8 3v3M16 3v3M8 18v3M16 18v3M3 8h3M3 16h3M18 8h3M18 16h3" />
+              </svg>
+            </div>
+            <span class="status-dot"></span>
+          </div>
+          <h3>IA, Robótica &amp; Manufatura 3D</h3>
+          <p>
+            Além de redes, participei de projetos envolvendo <strong>Inteligência Artificial, robótica
+              e modelagem 3D para manufatura aditiva</strong>. Essa experiência me permite trabalhar com
+            diferentes tecnologias e buscar soluções de forma prática e criativa. Quero contribuir com
+            a equipe, aprender continuamente e desenvolver <strong>soluções inovadoras</strong> para os
+            desafios do dia a dia.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <p class="section-label">// skills</p>
+      <h2>Conhecimentos</h2>
+
+      <div class="skills-grid">
+
+        <div class="skill-group">
+          <h3>Redes de Computadores</h3>
+          <div class="tag-list">
+            <span class="tag">TCP/IP</span>
+            <span class="tag">IPv4</span>
+            <span class="tag">DHCP</span>
+            <span class="tag">DNS</span>
+            <span class="tag">NAT</span>
+            <span class="tag">Pilha de protocolos</span>
+            <span class="tag">Ethernet</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Análise & Diagnóstico</h3>
+          <div class="tag-list">
+            <span class="tag">Wireshark</span>
+            <span class="tag">Análise de tráfego</span>
+            <span class="tag">Protocolos de rede</span>
+            <span class="tag">Ping</span>
+            <span class="tag">Traceroute</span>
+            <span class="tag">TCP / UDP</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Tecnologia</h3>
+          <div class="tag-list">
+            <span class="tag">Python</span>
+            <span class="tag">Inteligência Artificial</span>
+            <span class="tag">Visão Computacional</span>
+            <span class="tag">HTML</span>
+            <span class="tag">Java Script</span>
+            <span class="tag">C++</span>
+            <span class="tag">Git</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Modelagem & Prototipagem</h3>
+          <div class="tag-list">
+            <span class="tag">Fusion 360</span>
+            <span class="tag">Modelagem 3D</span>
+            <span class="tag">Manufatura aditiva</span>
+            <span class="tag">Impressão 3D</span>
+            <span class="tag">Prototipagem</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <div class="wrap">
+      <p class="section-label">// projetos</p>
+      <h2>Projetos</h2>
+
+      <div class="projects-grid">
+
+        <div class="proj-card">
+          <div class="proj-img-slot">
+            <img class="proj-img" src="./assets/images/wireshark_image.png"
+              alt="Análise de tráfego de rede utilizando Wireshark" />
+          </div>
+
+          <div class="proj-body">
+            <div class="proj-top">
+              <span class="proj-name">Análise de Tráfego Web com Wireshark</span>
+              <span class="proj-badge badge-done">Concluído</span>
+            </div>
+
+            <p class="proj-desc">
+              Captura e análise de pacotes de rede com Wireshark durante uma requisição Web,
+              investigando o fluxo de comunicação entre cliente e servidor e os protocolos DNS, HTTP, UDP, TCP e IPv4.
+            </p>
+
+            <div class="specs">
+              <div>
+                <span class="k">Ambiente</span>
+                <span class="v">Notebook, Roteador e Internet</span>
+              </div>
+
+              <div>
+                <span class="k">Protocolos</span>
+                <span class="v">DNS, HTTP, UDPT, TCP e IP</span>
+              </div>
+
+              <div>
+                <span class="k">Ferramenta</span>
+                <span class="v">Wireshark</span>
+              </div>
+            </div>
+
+            <div class="proj-tags">
+              <span class="tag">Redes</span>
+              <span class="tag">Wireshark</span>
+              <span class="tag">TCP</span>
+              <span class="tag">Análise de Tráfego</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-img-slot">
+            <img class="proj-img" src="./assets/images/car_image.png" alt="Design 3D do carro">
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <span class="proj-name">Design 3D do carro utilizado na Coreia do Sul</span>
+              <span class="proj-badge badge-done">Concluído</span>
+            </div>
+            <p class="proj-desc">
+              Desenvolvimento do projeto mecânico de um veículo autônomo, desde a modelagem até a
+              fabricação por impressão 3D. O chassi foi projetado para integrar os componentes
+              mecânicos e eletrônicos do veículo, com foco em mobilidade autonôma e estabilidade.
+            </p>
+            <div class="specs">
+              <div>
+                <span class="k">Material</span><span class="v">PLA</span>
+              </div>
+              <div>
+                <span class="k">Software</span><span class="v">Fusion 360</span>
+              </div>
+            </div>
+            <div class="proj-tags">
+              <span class="tag">Impressão 3D</span>
+              <span class="tag">Hardware</span>
+              <span class="tag">Modelagem 3D</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-img-slot">
+            <img class="proj-img" src="./assets/images/goat_classifier_image.jpg" alt="Detector de caprinos">
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <span class="proj-name">Detector de caprinos utilizando YOLO26s</span>
+              <span class="proj-badge badge-done">Concluído</span>
+            </div>
+            <p class="proj-desc">
+              Desenvolvimento de um modelo de visão computacional baseado em YOLO26s para detecção automática de
+              caprinos em imagens. O modelo foi treinado durante 100 épocas, apresentando 92,5% de precisão, 86% de
+              recall, 91% de mAP@50 e 59% de mAP@50-95.
+            </p>
+            <div class="specs">
+              <div>
+                <span class="k">Linguagem</span><span class="v">Python</span>
+              </div>
+              <div>
+                <span class="k">Modelo</span><span class="v">YOLO26s</span>
+              </div>
+              <div>
+                <span class="k">Aplicação</span><span class="v">Detecção de caprinos</span>
+              </div>
+            </div>
+            <div class="proj-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Visão computacional</span>
+              <span class="tag">Deep Learning</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-img-slot">
+            <img class="proj-img" src="./assets/images/keychain_image.png" alt="Modelo de chaveiro 3D">
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <span class="proj-name">Identificador de sala personalizado em 3D</span>
+              <span class="proj-badge badge-done">Concluído</span>
+            </div>
+            <p class="proj-desc">
+              Desenvolvimento e modelagem de um chaveiro personalizado em 3D para identificação
+              de salas de estudos da biblioteca do IFMA – Campus Caxias.
+              O projeto foi desenvolvido com foco em identificação visual,
+              funcionalidade e fabricação por impressão 3D.
+            </p>
+            <div class="specs">
+              <div>
+                <span class="k">Software</span><span class="v">Fusion 360</span>
+              </div>
+              <div>
+                <span class="k">Área</span><span class="v">Modelagem 3D</span>
+              </div>
+              <div>
+                <span class="k">Objetivo</span><span class="v">Identificação de salas de estudos</span>
+              </div>
+            </div>
+            <div class="proj-tags">
+              <span class="tag">Design de produto</span>
+              <span class="tag">Impressão 3D</span>
+              <span class="tag">Manufatura aditiva</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-img-slot">
+            <img class="proj-img" src="./assets/images/keyboard_image.png" alt="Modelo de chaveiro 3D em forma de teclado">
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <span class="proj-name">Chaveiro 3D personalizado</span>
+              <span class="proj-badge badge-done">Concluído</span>
+            </div>
+            <p class="proj-desc">
+              Desenvolvimento e modelagem de um chaveiro personalizado em 3D, inspirado em um teclado de computador,
+              como parte de um projeto de informática do IFMA – Campus Caxias, voltado para crianças da comunidade
+              externa.
+            </p>
+            <div class="specs">
+              <div>
+                <span class="k">Software</span><span class="v">Fusion 360</span>
+              </div>
+              <div>
+                <span class="k">Área</span><span class="v">Modelagem 3D</span>
+              </div>
+              <div>
+                <span class="k">Objetivo</span><span class="v">Lembrança do projeto</span>
+              </div>
+            </div>
+            <div class="proj-tags">
+              <span class="tag">Design de produto</span>
+              <span class="tag">Impressão 3D</span>
+              <span class="tag">Manufatura aditiva</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-img-slot">
+            <img class="proj-img" src="./assets/images/board_image.png" alt="Modelo de tabuleiro 3D">
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <span class="proj-name">Jogo de tabuleiro 3D personalizado</span>
+              <span class="proj-badge badge-done">Concluído</span>
+            </div>
+            <p class="proj-desc">
+              Desenvolvimento e modelagem de um tabuleiro personalizado em 3D para um projeto educacional voltado ao
+              ensino lúdico de matemática para crianças com dislexia. O modelo foi desenvolvido como parte da
+              colaboração com outro estudante da minha turma.
+            </p>
+            <div class="specs">
+              <div>
+                <span class="k">Software</span><span class="v">Fusion 360</span>
+              </div>
+              <div>
+                <span class="k">Área</span><span class="v">Modelagem 3D</span>
+              </div>
+              <div>
+                <span class="k">Objetivo</span><span class="v">Ludicidade no aprendizado</span>
+              </div>
+            </div>
+            <div class="proj-tags">
+              <span class="tag">Design de produto</span>
+              <span class="tag">Impressão 3D</span>
+              <span class="tag">Manufatura aditiva</span>
+              <span class="tag">Gamificação</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+  </section>
+
+  <section id="formacao">
+    <div class="wrap">
+      <p class="section-label">// formação</p>
+      <h2>Histórico</h2>
+      <div class="log">
+        <div class="log-entry">
+          <p class="log-hash mono">2026 - em andamento</p>
+          <p class="log-title">Procurando estágio</p>
+          <p class="log-sub">
+            Buscando oportunidade para estagiar
+          </p>
+        </div>
+        <div class="log-entry">
+          <p class="log-hash mono">2025 - completo</p>
+          <p class="log-title">Programa Trilhas Inova</p>
+          <p class="log-sub">Programação Front End</p>
+        </div>
+        <div class="log-entry">
+          <p class="log-hash mono">2023 — cursando</p>
+          <p class="log-title">Bacharelado em Ciência da Computação</p>
+          <p class="log-sub">IFMA — Instituto Federal do Maranhão</p>
+        </div>
+        <div class="log-entry">
+          <p class="log-hash mono">2022 - completo</p>
+          <p class="log-title">Ensino Médio</p>
+          <p class="log-sub">Matões — MA</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap">
+      <p class="section-label">// contato</p>
+      <h2>Vamos conversar</h2>
+      <div class="contact-box">
+        <p class="mono-line">
+          <span class="k">$</span> status --disponibilidade
+        </p>
+        <p class="mono-line">
+          &gt; disponível para estágio
+        </p>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span class="label">E-mail</span>
+            <a href="mailto:raislanitalo62@gmail.com">raislanitalo62@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="label">Telefone</span>
+            <span>(99) 98180-6908</span>
+          </div>
+          <div class="contact-item">
+            <span class="label">GitHub</span>
+            <a href="https://github.com/raislan-italo" target="_blank" rel="noopener">github.com/raislan-italo</a>
+          </div>
+          <div class="contact-item">
+            <span class="label">Localização</span>
+            <span>Caxias — MA, Brasil</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>feito por Raislan Ítalo — <span id="year"></span></p>
+  </footer>
+
+  <script>
+    const cards = document.querySelectorAll('.about-card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('in-view'), i * 120);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    cards.forEach(card => observer.observe(card));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>

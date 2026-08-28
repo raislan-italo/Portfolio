@@ -1,0 +1,889 @@
+:root {
+  --bg: #0a0f1c;
+  --surface: #101828;
+  --surface-2: #141f33;
+  --border: #22304a;
+  --border-soft: #1a2438;
+  --text: #eaf0f7;
+  --muted: #7e90ac;
+  --accent: #3ddc84; /* verde status "UP" */
+  --accent-dim: rgba(61, 220, 132, 0.12);
+  --blue: #4fa3f7; /* dado / link */
+  --amber: #ffb74d; /* em andamento */
+  --red: #ff6b6b; /* alerta, uso raro */
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "IBM Plex Sans", sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.mono {
+  font-family: "JetBrains Mono", monospace;
+}
+.disp {
+  font-family: "Space Grotesk", sans-serif;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* fundo tipo placa de circuito */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(
+    circle,
+    rgba(79, 163, 247, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 26px 26px;
+  mask-image: radial-gradient(
+    ellipse 75% 55% at 50% 0%,
+    black 35%,
+    transparent 100%
+  );
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(10, 15, 28, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+}
+nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.nav-brand {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.nav-brand .dot {
+  color: var(--accent);
+}
+.nav-links {
+  display: flex;
+  gap: 26px;
+  font-size: 13.5px;
+}
+.nav-links a {
+  color: var(--muted);
+  transition: color 0.15s;
+}
+.nav-links a:hover {
+  color: var(--text);
+}
+.nav-links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* STATUS BADGE */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(61, 220, 132, 0.35);
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+.led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* HERO */
+header.hero {
+  padding: 64px 0 56px;
+}
+.hero-top {
+  display: flex;
+  gap: 36px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+/* Slot de foto — substitua o conteúdo do .photo-slot por uma tag <img> */
+.photo-slot {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: var(--surface);
+  position: relative;
+}
+.photo-slot::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0.5;
+}
+
+.photo-slot span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.3;
+  padding: 0 12px;
+}
+
+.photo-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(30px, 4.6vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+.hero-role {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+.hero-loc {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.hero-desc {
+  max-width: 640px;
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 44px;
+}
+
+/* ABOUT — cards animados */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+.about-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 24px 22px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.about-card.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+.about-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  transform: translateY(-3px);
+}
+.about-card.in-view:hover {
+  transform: translateY(-3px);
+}
+.about-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--blue));
+  transition: width 0.6s ease 0.15s;
+}
+.about-card.in-view::before {
+  width: 100%;
+}
+.about-card:nth-child(2)::before {
+  background: linear-gradient(90deg, var(--blue), var(--amber));
+}
+
+.about-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.about-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.about-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.about-card:nth-child(2) .about-icon {
+  color: var(--blue);
+}
+
+.about-card .status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.about-card h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.about-card p {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.about-card p strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.btn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  padding: 11px 20px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  transition: 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #06150d;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.btn-primary:hover {
+  background: #33c977;
+}
+.btn-ghost {
+  color: var(--text);
+}
+.btn-ghost:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* TOPOLOGIA — elemento assinatura */
+.topo-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 24px 16px;
+}
+.topo-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+.topo-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.topo-node-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  fill: var(--muted);
+}
+.packet {
+  animation: travel linear infinite;
+}
+@keyframes travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+/* SECTION shared */
+section {
+  padding: 52px 0;
+  border-top: 1px solid var(--border-soft);
+}
+.section-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 10px;
+}
+h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 26px;
+  letter-spacing: -0.01em;
+}
+
+/* ABOUT */
+.about-text {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 680px;
+  margin-bottom: 14px;
+}
+.about-text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* SKILLS */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+.skill-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+.skill-group h3 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.skill-group h3::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--accent);
+  display: inline-block;
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+  padding: 5px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+}
+
+/* PROJETOS — cards modernos e reutilizáveis */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.proj-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: 0.18s;
+}
+.proj-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+
+/* Slot de imagem do projeto*/
+.proj-img-slot {
+  aspect-ratio: 16/10;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--surface-2) 0 10px,
+    var(--bg) 10px 20px
+  );
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.proj-img-slot svg {
+  width: 34px;
+  height: 34px;
+  color: var(--muted);
+}
+.proj-img-slot span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.proj-img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+}
+
+.proj-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.proj-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.proj-name {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+}
+.proj-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 1px solid currentColor;
+}
+.badge-done {
+  color: var(--accent);
+}
+.badge-progress {
+  color: var(--amber);
+}
+.badge-plan {
+  color: var(--blue);
+}
+
+.proj-desc {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ficha técnica estilo datasheet */
+.specs {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.specs div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.specs .k {
+  color: var(--muted);
+}
+.specs .v {
+  color: var(--text);
+  text-align: right;
+}
+
+.proj-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.proj-tags .tag {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.proj-links {
+  display: flex;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+.proj-links a {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--blue);
+  border-bottom: 1px solid transparent;
+}
+.proj-links a:hover {
+  border-color: var(--blue);
+}
+
+/* placeholder de "adicionar novo projeto" */
+.proj-add {
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 280px;
+  color: var(--muted);
+  text-align: center;
+  padding: 24px;
+}
+.proj-add svg {
+  width: 28px;
+  height: 28px;
+}
+.proj-add p {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  max-width: 220px;
+}
+
+/* FORMAÇÃO timeline */
+.log {
+  border-left: 2px solid var(--border);
+  margin-left: 6px;
+}
+.log-entry {
+  position: relative;
+  padding: 0 0 28px 26px;
+}
+.log-entry:last-child {
+  padding-bottom: 0;
+}
+.log-entry::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--blue);
+}
+.log-hash {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--amber);
+  margin-bottom: 4px;
+}
+.log-title {
+  font-weight: 600;
+  font-size: 15.5px;
+  margin-bottom: 3px;
+  font-family: "Space Grotesk", sans-serif;
+}
+.log-sub {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* CONTATO — estilo painel/rack */
+.contact-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px 30px;
+  position: relative;
+}
+.contact-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--border) 0 6px,
+    transparent 6px 12px
+  );
+}
+.contact-box .mono-line {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.contact-box .mono-line .k {
+  color: var(--accent);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.contact-item .label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.contact-item a,
+.contact-item span {
+  font-size: 15px;
+}
+.contact-item a:hover {
+  color: var(--blue);
+}
+
+footer {
+  padding: 32px 0 48px;
+  text-align: center;
+}
+footer p {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* DESTAQUE — capa da viagem para Coreia do Sul */
+.feature-banner {
+  padding-top: 0;
+  border-top: none;
+}
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  overflow: hidden;
+}
+.feature-media {
+  position: relative;
+  min-height: 260px;
+}
+.feature-img,
+.feature-img-slot {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  object-fit: cover;
+}
+.feature-img-slot {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--surface-2) 0 10px,
+    var(--bg) 10px 20px
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-right: 1px solid var(--border);
+}
+.feature-img-slot svg {
+  width: 34px;
+  height: 34px;
+  color: var(--muted);
+}
+.feature-img-slot span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.feature-flag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  background: rgba(10, 15, 28, 0.75);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 12px;
+}
+.feature-content {
+  padding: 32px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.feature-content h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .feature-card {
+    grid-template-columns: 1fr;
+  }
+  .feature-media {
+    min-height: 200px;
+  }
+  .feature-img-slot {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .feature-content {
+    padding: 24px 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-links {
+    gap: 14px;
+    font-size: 12px;
+  }
+  header.hero {
+    padding: 44px 0 40px;
+  }
+  .hero-top {
+    gap: 20px;
+  }
+  section {
+    padding: 40px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .about-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .about-card::before {
+    width: 100%;
+    transition:none;
+  }
+
+  .led {
+    animation: none;
+  }
+  .packet {
+    animation: none;
+    opacity: 0;
+  }
+  .proj-card {
+    transition: none;
+  }
+}
